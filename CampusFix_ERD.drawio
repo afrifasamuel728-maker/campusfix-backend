@@ -1,0 +1,74 @@
+<mxfile host="app.diagrams.net" modified="2026-08-07T00:00:00.000Z" agent="ChatGPT Work" version="24.7.17" type="device">
+  <diagram id="campusfix-erd-v1" name="CampusFix ERD">
+    <mxGraphModel dx="1600" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="&lt;b style=&quot;font-size:22px&quot;&gt;CampusFix Entity-Relationship Diagram&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#5B6770&quot;&gt;CSBC 252 System Design Document | Herman Bannerman-Hesse - 2425401086&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#12304A;fontColor=#FFFFFF;strokeColor=#12304A;align=left;verticalAlign=middle;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1570" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="users" value="&lt;b style=&quot;font-size:15px&quot;&gt;USERS&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id : BIGINT&lt;br&gt;full_name : VARCHAR(120)&lt;br&gt;email : VARCHAR(160) UQ&lt;br&gt;password_hash : VARCHAR(255)&lt;br&gt;role : REPORTER | ADMIN&lt;br&gt;is_active : BOOLEAN&lt;br&gt;created_at : TIMESTAMPTZ&lt;br&gt;updated_at : TIMESTAMPTZ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF3F7;strokeColor=#176B87;strokeWidth=2;align=left;verticalAlign=top;spacing=12;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="310" width="300" height="280" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="requests" value="&lt;b style=&quot;font-size:15px&quot;&gt;REQUESTS&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id : BIGINT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; reporter_id : USERS.id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; category_id : CATEGORIES.id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; location_id : LOCATIONS.id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; assignee_id : USERS.id NULL&lt;br&gt;title : VARCHAR(160)&lt;br&gt;description : TEXT&lt;br&gt;location_detail : VARCHAR(160)&lt;br&gt;priority : LOW | MEDIUM | HIGH | CRITICAL&lt;br&gt;status : PENDING | ASSIGNED | IN_PROGRESS | RESOLVED&lt;br&gt;resolved_at : TIMESTAMPTZ NULL&lt;br&gt;created_at : TIMESTAMPTZ&lt;br&gt;updated_at : TIMESTAMPTZ&lt;br&gt;deleted_at : TIMESTAMPTZ NULL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5F2;strokeColor=#2A9D8F;strokeWidth=2;align=left;verticalAlign=top;spacing=12;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="520" y="210" width="400" height="400" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="categories" value="&lt;b style=&quot;font-size:15px&quot;&gt;CATEGORIES&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id : SMALLINT&lt;br&gt;code : VARCHAR(40) UQ&lt;br&gt;name : VARCHAR(100) UQ&lt;br&gt;description : VARCHAR(255)&lt;br&gt;responsible_unit : VARCHAR(160)&lt;br&gt;is_active : BOOLEAN&lt;br&gt;created_at : TIMESTAMPTZ&lt;br&gt;updated_at : TIMESTAMPTZ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF3F7;strokeColor=#176B87;strokeWidth=2;align=left;verticalAlign=top;spacing=12;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="150" width="360" height="280" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="locations" value="&lt;b style=&quot;font-size:15px&quot;&gt;LOCATIONS&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id : BIGINT&lt;br&gt;campus : VARCHAR(100)&lt;br&gt;building : VARCHAR(120)&lt;br&gt;area : VARCHAR(120) NULL&lt;br&gt;is_active : BOOLEAN&lt;br&gt;created_at : TIMESTAMPTZ&lt;br&gt;updated_at : TIMESTAMPTZ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF3F7;strokeColor=#176B87;strokeWidth=2;align=left;verticalAlign=top;spacing=12;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="500" width="360" height="250" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="comments" value="&lt;b style=&quot;font-size:15px&quot;&gt;COMMENTS&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id : BIGINT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; request_id : REQUESTS.id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; author_id : USERS.id&lt;br&gt;body : TEXT&lt;br&gt;visibility : PUBLIC | INTERNAL&lt;br&gt;created_at : TIMESTAMPTZ&lt;br&gt;updated_at : TIMESTAMPTZ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF6DC;strokeColor=#E9B949;strokeWidth=2;align=left;verticalAlign=top;spacing=12;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="800" width="360" height="250" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="attachments" value="&lt;b style=&quot;font-size:15px&quot;&gt;ATTACHMENTS&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id : BIGINT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; request_id : REQUESTS.id&lt;br&gt;s3_key : VARCHAR(512) UQ&lt;br&gt;original_filename : VARCHAR(255)&lt;br&gt;mime_type : VARCHAR(100)&lt;br&gt;size_bytes : BIGINT&lt;br&gt;uploaded_at : TIMESTAMPTZ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF6DC;strokeColor=#E9B949;strokeWidth=2;align=left;verticalAlign=top;spacing=12;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="520" y="800" width="380" height="250" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="history" value="&lt;b style=&quot;font-size:15px&quot;&gt;REQUEST_STATUS_HISTORY&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id : BIGINT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; request_id : REQUESTS.id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; changed_by : USERS.id&lt;br&gt;old_status : VARCHAR(20) NULL&lt;br&gt;new_status : VARCHAR(20)&lt;br&gt;note : VARCHAR(500) NULL&lt;br&gt;changed_at : TIMESTAMPTZ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF6DC;strokeColor=#E9B949;strokeWidth=2;align=left;verticalAlign=top;spacing=12;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="820" width="410" height="250" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="rel_reporter" value="reports (1 : 0..*)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeWidth=2;strokeColor=#607784;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="users" target="requests">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-25" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="rel_assignee" value="assigned to (0..1 : 0..*)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERmany;endFill=0;strokeWidth=2;strokeColor=#607784;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;" edge="1" parent="1" source="users" target="requests">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="28" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="rel_category" value="classifies (1 : 0..*)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeWidth=2;strokeColor=#607784;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="categories" target="requests">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_location" value="identifies (1 : 0..*)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeWidth=2;strokeColor=#607784;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="locations" target="requests">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_request_comments" value="has (1 : 0..*)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeWidth=2;strokeColor=#607784;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="requests" target="comments">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="-70" y="0" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="rel_request_attachments" value="has (1 : 0..*)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeWidth=2;strokeColor=#607784;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="requests" target="attachments">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_request_history" value="records (1 : 1..*)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;startFill=0;endArrow=ERoneToMany;endFill=0;strokeWidth=2;strokeColor=#607784;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="requests" target="history">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="60" y="0" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="rel_user_comments" value="authors (1 : 0..*)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeWidth=2;strokeColor=#607784;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="users" target="comments">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_user_history" value="changes status (1 : 0..*)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeWidth=2;strokeColor=#607784;fontSize=10;labelBackgroundColor=#FFFFFF;dashed=1;" edge="1" parent="1" source="users" target="history">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="20" y="680"/><mxPoint x="20" y="1120"/><mxPoint x="1490" y="1120"/><mxPoint x="1490" y="945"/></Array></mxGeometry>
+        </mxCell>
+
+        <mxCell id="legend" value="&lt;b&gt;Legend:&lt;/b&gt; PK = Primary Key | FK = Foreign Key | UQ = Unique | 0..1 = optional one | 0..* = zero or many | 1..* = one or many" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7F9;strokeColor=#B8C4CC;align=center;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="390" y="110" width="630" height="55" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
